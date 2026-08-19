@@ -1,33 +1,75 @@
 # Pokédex API
 
-Uma API back-end construída com Python e FastAPI que consome dados de personagens de jogos retrô (Pokémon) via [PokéAPI](https://pokeapi.co).
+Uma API REST construída com **Python** e **FastAPI** que consome dados de personagens de jogos retrô (Pokémon) via [PokéAPI](https://pokeapi.co).
 
-## Objetivo
+Projeto desenvolvido durante a trilha **7 Days of Code — Vibe Coding com Claude Code**, da Alura.
 
-Este projeto é parte da trilha **7 Days of Code — Vibe Coding com Claude Code**, onde construímos uma API do zero guiando um agente de IA como parceiro de programação.
+## Funcionalidades
 
-## Como rodar
+- Buscar dados de personagens pelo nome
+- Retornar resumo do personagem
+- Tratamento de erros (404, 503)
+- Documentação interativa automática
+
+## Endpoints
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/` | Mensagem de boas-vindas |
+| GET | `/personagens/{nome}` | Dados completos do personagem |
+| GET | `/personagens/{nome}/resumo` | Resumo em texto do personagem |
+| GET | `/docs` | Documentação interativa (Swagger) |
+
+## Como rodar localmente
 
 ```bash
-# Criar ambiente virtual
-python -m venv venv
+# Clonar o repositório
+git clone https://github.com/seu-usuario/pokedex-api.git
+cd pokedex-api
 
-# Ativar ambiente virtual
+# Criar e ativar ambiente virtual
+python -m venv venv
 # Windows:
 venv\Scripts\activate
 # Linux/Mac:
 source venv/bin/activate
 
+# Instalar dependências
+pip install -r requirements.txt
+
 # Rodar a aplicação
-python app/main.py
+uvicorn app.main:app --reload
 ```
 
-## Estrutura
+Acesse `http://localhost:8000/docs` para testar a API pela documentação interativa.
+
+## Deploy
+
+O projeto está configurado para deploy no [Render](https://render.com). O arquivo `render.yaml` já está incluído.
+
+## Estrutura do projeto
 
 ```
 pokedex-api/
 ├── app/
 │   ├── __init__.py
-│   └── main.py
+│   ├── main.py          # Aplicação FastAPI e endpoints
+│   ├── pokeapi.py       # Consumo da PokéAPI
+│   ├── models.py        # Modelos de dados (Personagem)
+│   └── exceptions.py    # Exceções personalizadas
+├── tests/
+│   ├── __init__.py
+│   └── test_personagens.py
+├── requirements.txt
+├── Procfile
+├── render.yaml
 └── README.md
 ```
+
+## Tecnologias
+
+- **Python 3.11+**
+- **FastAPI** — Framework web assíncrono
+- **Uvicorn** — Servidor ASGI
+- **Requests** — Consumo de APIs externas
+- **Pytest** — Testes automatizados
