@@ -3,7 +3,8 @@ from app.pokeapi import buscar_personagem
 
 def main():
     personagem = buscar_personagem("pikachu")
-    print(f"Personagem: {personagem['nome']} | Altura: {personagem['altura']}")
+    print(personagem)
+    print(personagem.resumo())
 
 
 if __name__ == "__main__":
