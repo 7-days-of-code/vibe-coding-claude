@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
+from app.exceptions import PersonagemNaoEncontrado
 from app.pokeapi import buscar_personagem
 
 app = FastAPI(title="Pokédex API", version="1.0.0")
@@ -15,7 +16,13 @@ def root():
 
 @app.get("/personagens/{nome}")
 def get_personagem(nome: str):
-    personagem = buscar_personagem(nome)
+    try:
+        personagem = buscar_personagem(nome)
+    except PersonagemNaoEncontrado as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ConnectionError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+
     return {
         "nome": personagem.nome,
         "altura": personagem.altura,
@@ -26,5 +33,11 @@ def get_personagem(nome: str):
 
 @app.get("/personagens/{nome}/resumo")
 def get_resumo(nome: str):
-    personagem = buscar_personagem(nome)
+    try:
+        personagem = buscar_personagem(nome)
+    except PersonagemNaoEncontrado as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ConnectionError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+
     return {"resumo": personagem.resumo()}
